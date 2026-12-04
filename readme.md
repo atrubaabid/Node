@@ -1,4 +1,3 @@
-
 # Node.js Complete Notes
 
 ## Table of Contents
@@ -13,11 +12,7 @@
 8. [Named Exports and Default Exports](#8-named-exports-and-default-exports)
 9. [Important Node.js Built-in Modules](#9-important-nodejs-built-in-modules)
 
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-
+---
 
 # 1. Node.js Introduction
 
@@ -58,7 +53,7 @@ Node.js architecture explains how Node.js receives requests, executes JavaScript
 5. **libuv:** Provides asynchronous I/O and event loop functionality.
 6. **Thread Pool:** Handles certain background tasks.
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 # 2. Node.js Installation
 
@@ -86,11 +81,11 @@ npm stands for Node Package Manager. It is used to install and manage packages i
 
 ## 2.3 Node.js vs NPM
 
-| Node.js | NPM |
-|---|---|
-| JavaScript runtime | Package manager |
-| JS run karta hai | Packages install karta hai |
-| Backend mein use hota hai | Dependencies manage karta hai |
+| Node.js                      | NPM                              |
+| ---------------------------- | -------------------------------- |
+| JavaScript runtime           | Package manager                  |
+| JS run karta hai             | Packages install karta hai       |
+| Backend mein use hota hai    | Dependencies manage karta hai    |
 | Server create kar sakte hain | Libraries install kar sakte hain |
 
 ## 2.4 Important Commands
@@ -101,7 +96,7 @@ npm stands for Node Package Manager. It is used to install and manage packages i
 - `node` — Open Node.js REPL.
 - `Ctrl + C` — Stop a running process or exit REPL.
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 # 3. Node.js REPL and CLI
 
@@ -143,7 +138,7 @@ CLI stands for Command Line Interface. It allows users to interact with a comput
 5. **node --help** — Displays Node.js help.
 6. **node --watch index.js** — Automatically restarts the program when files change.
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 # 4. Node.js vs Browser JavaScript
 
@@ -153,21 +148,21 @@ Browser JavaScript is JavaScript that runs inside a web browser, such as Google 
 
 ### Browser JavaScript Global Objects
 
-| Global Objects | Purpose |
-|---|---|
-| window | Represents the browser window. |
-| document | Provides access to the HTML document (webpage). |
+| Global Objects | Purpose                                         |
+| -------------- | ----------------------------------------------- |
+| window         | Represents the browser window.                  |
+| document       | Provides access to the HTML document (webpage). |
 
 ### Example:
 
 ```js
 // in browser
 
-console.log(window);    // → Works
-console.log(document);  // → Works
+console.log(window); // → Works
+console.log(document); // → Works
 
-console.log(global);    // → Not available by default (ReferenceError)
-console.log(process);   // → Not available by default (ReferenceError)
+console.log(global); // → Not available by default (ReferenceError)
+console.log(process); // → Not available by default (ReferenceError)
 ```
 
 ## 4.2 What is Node.js?
@@ -176,21 +171,21 @@ Node.js is a JavaScript runtime environment that allows us to run JavaScript out
 
 ### Node.js ke Global Objects
 
-| Global Objects | Purpose |
-|---|---|
-| global | Represents the global object in Node.js. |
-| process | Provides information about and the current Node.js process. |
+| Global Objects | Purpose                                                     |
+| -------------- | ----------------------------------------------------------- |
+| global         | Represents the global object in Node.js.                    |
+| process        | Provides information about and the current Node.js process. |
 
 ### Example:
 
 ```js
 // in node.js
 
-console.log(window);    // → Not available (ReferenceError)
-console.log(document);  // → Not available (ReferenceError)
+console.log(window); // → Not available (ReferenceError)
+console.log(document); // → Not available (ReferenceError)
 
-console.log(global);    // → Works
-console.log(process);   // → Works
+console.log(global); // → Works
+console.log(process); // → Works
 ```
 
 `globalThis` -> Modern JavaScript mein globalThis bhi hota hai, jo browser aur Node.js dono mein global object ko access karne ka standard tareeqa hai.
@@ -198,11 +193,11 @@ console.log(process);   // → Works
 ```js
 // in browser
 
-console.log(globalThis);   // -> return Window object
+console.log(globalThis); // -> return Window object
 
 // in node.js
 
-console.log(globalThis);   // -> return global object
+console.log(globalThis); // -> return global object
 ```
 
 ### IN BROWSER
@@ -221,10 +216,7 @@ console.log(globalThis.global);
 console.log(globalThis.process);
 ```
 
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
+---
 
 # 5. Modules: Built-in, Core, Custom and Third-party
 
@@ -240,17 +232,17 @@ Module is a reusable piece of code that we can use in different files of our pro
 
 Built-in modules are modules that come pre-installed with Node.js.
 
-| Module | Purpose |
-|---|---|
-| `fs` | Files handle karna |
-| `path` | File paths manage karna |
-| `http` | HTTP server create karna |
-| `os` | Operating system information |
-| `events` | Events handle karna |
-| `crypto` | Encryption aur hashing |
-| `url` | URLs handle karna |
+| Module   | Purpose                          |
+| -------- | -------------------------------- |
+| `fs`     | Files handle karna               |
+| `path`   | File paths manage karna          |
+| `http`   | HTTP server create karna         |
+| `os`     | Operating system information     |
+| `events` | Events handle karna              |
+| `crypto` | Encryption aur hashing           |
+| `url`    | URLs handle karna                |
 | `stream` | Data ko chunks mein handle karna |
-| `buffer` | Binary data handle karna |
+| `buffer` | Binary data handle karna         |
 
 ### 5.1.2 Custom Modules
 
@@ -268,14 +260,14 @@ myProject/
 
 Third-party modules are packages created by other developers and installed separately to use in our projects.
 
-| Package | Purpose |
-|---|---|
-| Express | Backend server aur routing |
-| Mongoose | MongoDB ke saath work karna |
-| dotenv | Environment variables manage karna |
-| cors | Cross-origin requests control karna |
-| bcrypt | Password hashing |
-| nodemon | Development mein server restart karna |
+| Package  | Purpose                               |
+| -------- | ------------------------------------- |
+| Express  | Backend server aur routing            |
+| Mongoose | MongoDB ke saath work karna           |
+| dotenv   | Environment variables manage karna    |
+| cors     | Cross-origin requests control karna   |
+| bcrypt   | Password hashing                      |
+| nodemon  | Development mein server restart karna |
 
 When we install a third-party package, npm creates a `node_modules` folder inside the project.
 
@@ -283,10 +275,7 @@ When we install a third-party package, npm creates a `node_modules` folder insid
 - **package.json** → Project information aur dependencies contain karta hai.
 - **package-lock.json** → Installed dependencies ki exact versions aur dependency tree record karta hai.
 
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
+---
 
 # 6. CommonJS Modules and ES Modules
 
@@ -300,21 +289,17 @@ Suppose you are creating a project. In that project:
 
 ### Importing and Exporting Modules
 
-| Operation | CommonJS | ES Modules |
-|---|---|---|
-| Import a module | `require()` | `import` |
-| Export a module | `module.exports` | `export` |
+| Operation       | CommonJS         | ES Modules |
+| --------------- | ---------------- | ---------- |
+| Import a module | `require()`      | `import`   |
+| Export a module | `module.exports` | `export`   |
 
 ### In package.json File
 
 1. `"type": "module"` → ES Modules (import/export) use kar sakte hain.
 2. `"type": "commonjs"` → CommonJS (require/module.exports) use kar sakte hain.
 
-
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
+---
 
 # 7. require(), module.exports, exports, import and export
 
@@ -326,15 +311,15 @@ module.exports is used to export code from a CommonJS module so that other files
 
 ```js
 function add(a, b) {
-    return a + b;
+  return a + b;
 }
 
 function mult(a, b) {
-    return a * b;
+  return a * b;
 }
 
 module.exports = add;
-module.exports = mult;   //  ->>   module.exports can export one value at a time. When you reassign it to another function, the previous exported value is replaced.
+module.exports = mult; //  ->>   module.exports can export one value at a time. When you reassign it to another function, the previous exported value is replaced.
 ```
 
 ## What is require()?
@@ -347,10 +332,9 @@ require() is used to import code from another file or module in CommonJS.
 const add = require("./math");
 
 console.log(add(10, 20));
-
 ```
 
----------------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 # 8. Named Exports and Default Exports
 
@@ -360,7 +344,7 @@ console.log(add(10, 20));
 // DEFAULT-EXPORT
 
 function add(a, b) {
-    return a + b
+  return a + b;
 }
 
 module.exports = add;
@@ -368,7 +352,7 @@ module.exports = add;
 // NAME-EXPORT
 
 function add2(a, b) {
-    return a + b
+  return a + b;
 }
 
 let myname = "atruba";
@@ -383,29 +367,40 @@ module.exports = { add2, myname };
 
 const add = require("./math.js");
 
-console.log(add(10,20));
+console.log(add(10, 20));
 
 // NAME-IMPORT
 
 const { myname, add2 } = require("./math");
 
-console.log(add2(10,10));
+console.log(add2(10, 10));
 console.log(myname);
 
 // or you can use this syntax as well, if you have more things to import
-const math = require('./math');
+const math = require("./math");
 
 console.log(math.add2(2, 3));
 console.log(math.myname);
 ```
 
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
+---
 
 # 9. Important Node.js Built-in Modules
 
-## 9.1 FS Module (File System)
+## 9.1 Path Module
 
-The fs module allows us to create, read, update and delete files and directories.
+Node.js provides the path module to work with file and folder paths. Whenever we want to find, create, or modify the path of a file or folder, we use the path module.
+
+**Special Node.js Constants**
+
+1. \_\_filename -> its a special variable in Node.js that returns the complete absolute path of the current file, including its file name.
+
+```js
+console.log(__filename); // D:\2. ATRUBA\Node.js\index.js
+```
+
+2. \_\_dirname -> is a special variable in Node.js that returns the complete absolute path of the directory (folder) in which the current file is located.
+
+```js
+console.log(__dirname); // D:\2. ATRUBA\Node.js
+```

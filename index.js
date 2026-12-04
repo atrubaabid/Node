@@ -29,8 +29,19 @@
 // # 8. Named Exports and Default Exports
 
 
-const math = require('./math');
-console.log(math.add2(2, 3));
-console.log(math.myname);
+// const math = require('./math');
+// console.log(math.add2(2, 3));
+// console.log(math.myname);
+
+
+
+// ===================================================================================================================================================================
+
+
+
+
+// console.log(__filename);  // D:\2. ATRUBA\Node.js\index.js
+// console.log(__dirname);      // D:\2. ATRUBA\Node.js
+
 
 
