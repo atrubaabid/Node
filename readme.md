@@ -13,7 +13,11 @@
 8. [Named Exports and Default Exports](#8-named-exports-and-default-exports)
 9. [Important Node.js Built-in Modules](#9-important-nodejs-built-in-modules)
 
----
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
 
 # 1. Node.js Introduction
 
@@ -54,7 +58,7 @@ Node.js architecture explains how Node.js receives requests, executes JavaScript
 5. **libuv:** Provides asynchronous I/O and event loop functionality.
 6. **Thread Pool:** Handles certain background tasks.
 
----
+------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # 2. Node.js Installation
 
@@ -97,7 +101,7 @@ npm stands for Node Package Manager. It is used to install and manage packages i
 - `node` — Open Node.js REPL.
 - `Ctrl + C` — Stop a running process or exit REPL.
 
----
+------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # 3. Node.js REPL and CLI
 
@@ -139,7 +143,7 @@ CLI stands for Command Line Interface. It allows users to interact with a comput
 5. **node --help** — Displays Node.js help.
 6. **node --watch index.js** — Automatically restarts the program when files change.
 
----
+------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # 4. Node.js vs Browser JavaScript
 
@@ -217,7 +221,10 @@ console.log(globalThis.global);
 console.log(globalThis.process);
 ```
 
----
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 
 # 5. Modules: Built-in, Core, Custom and Third-party
 
@@ -276,7 +283,10 @@ When we install a third-party package, npm creates a `node_modules` folder insid
 - **package.json** → Project information aur dependencies contain karta hai.
 - **package-lock.json** → Installed dependencies ki exact versions aur dependency tree record karta hai.
 
----
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 
 # 6. CommonJS Modules and ES Modules
 
@@ -300,7 +310,11 @@ Suppose you are creating a project. In that project:
 1. `"type": "module"` → ES Modules (import/export) use kar sakte hain.
 2. `"type": "commonjs"` → CommonJS (require/module.exports) use kar sakte hain.
 
----
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 
 # 7. require(), module.exports, exports, import and export
 
@@ -312,12 +326,15 @@ module.exports is used to export code from a CommonJS module so that other files
 
 ```js
 function add(a, b) {
-
     return a + b;
+}
 
+function mult(a, b) {
+    return a * b;
 }
 
 module.exports = add;
+module.exports = mult;   //  ->>   module.exports can export one value at a time. When you reassign it to another function, the previous exported value is replaced.
 ```
 
 ## What is require()?
@@ -330,9 +347,10 @@ require() is used to import code from another file or module in CommonJS.
 const add = require("./math");
 
 console.log(add(10, 20));
+
 ```
 
----
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # 8. Named Exports and Default Exports
 
@@ -342,9 +360,7 @@ console.log(add(10, 20));
 // DEFAULT-EXPORT
 
 function add(a, b) {
-
     return a + b
-
 }
 
 module.exports = add;
@@ -352,9 +368,7 @@ module.exports = add;
 // NAME-EXPORT
 
 function add2(a, b) {
-
     return a + b
-
 }
 
 let myname = "atruba";
@@ -365,22 +379,30 @@ module.exports = { add2, myname };
 ### index.js file
 
 ```js
-// DEFAULT-EXPORT
+// DEFAULT-IMPORT
 
 const add = require("./math.js");
 
 console.log(add(10,20));
 
-// NAME-EXPORT
+// NAME-IMPORT
 
 const { myname, add2 } = require("./math");
 
 console.log(add2(10,10));
-
 console.log(myname);
+
+// or you can use this syntax as well, if you have more things to import
+const math = require('./math');
+
+console.log(math.add2(2, 3));
+console.log(math.myname);
 ```
 
----
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 
 # 9. Important Node.js Built-in Modules
 
