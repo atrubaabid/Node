@@ -519,7 +519,7 @@ console.log(path.sep); // ->  \
 
 The OS module in Node.js provides information about our computer's operating system, memory, CPU, network, and user details.
 
-| Method                 |  Definition                                                                       |
+| Method                 | Definition                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------- |
 | os.platform()          | Returns the platform of the operating system, such as Windows, Linux, or macOS.       |
 | os.arch()              | Returns the CPU architecture, such as x64 or arm64.                                   |
@@ -576,26 +576,32 @@ console.log("Temporary Directory:", os.tmpdir());
 ---
 
 ## 9.3 fs Module (File System)
+
 The FS (File System) module in Node.js allows us to create, read, update, delete, and manage files and folders on our computer.
 
-**Synchronous Methods**  ->  Synchronous methods execute one operation at a time and wait for it to finish before moving to the next line of code.
+**Synchronous Methods** -> Synchronous methods execute one operation at a time and wait for it to finish before moving to the next line of code.
 
-**1. Create – fs.writeFileSync()** ->  Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
+**1. Create – fs.writeFileSync()** -> Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
+
 ```js
-const fs = require('fs');
+const fs = require("fs");
 
-const path = require('path')
-const fileName = 'test.txt';
-const filePath = path.join(__dirname , fileName)
+const path = require("path");
+const fileName = "test.txt";
+const filePath = path.join(__dirname, fileName);
 
-
-let createFile = fs.writeFileSync(filePath, 'Hello World, Now we play with Node 2', 'utf8');
+let createFile = fs.writeFileSync(
+  filePath,
+  "Hello World, Now we play with Node 2",
+  "utf8",
+);
 console.log(createFile);
 ```
 
-**2. Read – fs.readFileSync()**  ->  Reads the data from an existing file and returns it.
+**2. Read – fs.readFileSync()** -> Reads the data from an existing file and returns it.
+
 ```js
-const readFile = fs.readFileSync(filePath , 'utf-8');
+const readFile = fs.readFileSync(filePath, "utf-8");
 console.log(readFile);
 
 //if you dont want to use utf-8 then use tostring() method.
@@ -603,163 +609,349 @@ console.log(readFile);
 // console.log(readFile.toString());
 ```
 
-**3. Update – fs.appendFileSync()**  ->  Adds new data to the end of an existing file without removing the old data.
+**3. Update – fs.appendFileSync()** -> Adds new data to the end of an existing file without removing the old data.
+
 ```js
-let updateFile = fs.appendFileSync(filePath, '\n and its methods');
+let updateFile = fs.appendFileSync(filePath, "\n and its methods");
 console.log(updateFile);
 ```
 
-**4. Delete – fs.unlinkSync()**  ->  Deletes an existing file.
+**4. Delete – fs.unlinkSync()** -> Deletes an existing file.
+
 ```js
 let deleteFile = fs.unlinkSync(filePath);
 console.log(deleteFile);
 ```
 
-**5. Rename – fs.renameSync()**  ->  Renames an existing file or moves it to another location.
+**5. Rename – fs.renameSync()** -> Renames an existing file or moves it to another location.
+
 ```js
 // you can make path like that OR
-let renamefilePath = path.join(__dirname, 'home2.txt')
+let renamefilePath = path.join(__dirname, "home2.txt");
 let renameFile = fs.renameSync(filePath, renamefilePath);
 console.log(renameFile);
 
 // can do this also
 // let renameFile = fs.renameSync(filePath, 'updated.txt');
 // console.log(renameFile);
-
 ```
 
-**6. Create Folder – fs.mkdirSync()**  ->  Creates a new directory (folder).
+**6. Create Folder – fs.mkdirSync()** -> Creates a new directory (folder).
+
 ```js
-let folder = path.join(__dirname, 'images')
+let folder = path.join(__dirname, "images");
 let createFolder = fs.mkdirSync(folder);
 console.log(createFolder);
 ```
 
-**7. Read Folder – fs.readdirSync()**  ->  Reads and returns the names of files and folders inside a directory.
+**7. Read Folder – fs.readdirSync()** -> Reads and returns the names of files and folders inside a directory.
+
 ```js
 const files = fs.readdirSync(__dirname);
 console.log(files);
 ```
 
-**8. Delete Folder – fs.rmdirSync()**   ->  Removes an empty directory (folder).
+**8. Delete Folder – fs.rmdirSync()** -> Removes an empty directory (folder).
+
 ```js
-let deleteFolder = fs.rmdirSync('images');
+let deleteFolder = fs.rmdirSync("images");
 console.log(deleteFolder);
 ```
 
-**9. Delete Folder – fs.rmSync()**  ->  Removes a file or directory, including its contents when recursive mode is enabled.
+**9. Delete Folder – fs.rmSync()** -> Removes a file or directory, including its contents when recursive mode is enabled.
+
 ```js
-let deleteContentedtFolder = fs.rmSync('images', { recursive: true, force: true });
+let deleteContentedtFolder = fs.rmSync("images", {
+  recursive: true,
+  force: true,
+});
 console.log(deleteContentedtFolder);
 ```
+
 - **recursive: true** = Deletes all files and subfolders inside a folder as well.
 - **force: true** = Does not throw an error if the file or folder does not exist.
 
-**10. File Information – fs.statSync()**  ->  Returns information about a file or directory.
-```js
-const stats = fs.statSync('index.js');
+**10. File Information – fs.statSync()** -> Returns information about a file or directory.
 
-console.log(stats.size);   //  1265
-console.log(stats.isFile());   // true
-console.log(stats.isDirectory());  // false
+```js
+const stats = fs.statSync("index.js");
+
+console.log(stats.size); //  1265
+console.log(stats.isFile()); // true
+console.log(stats.isDirectory()); // false
 ```
 
------
+---
 
-**Asynchronous Methods**  ->  Asynchronous methods perform file operations without blocking the execution of other code while waiting for the operation to finish.
+**Asynchronous Methods** -> Asynchronous methods perform file operations without blocking the execution of other code while waiting for the operation to finish.
+
 - In asynchronous methods, we usually use a Callback Function.
 
-**1. Create – fs.writeFile()**  ->    Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
-```js
-fs.writeFile('index.txt', 'Hello World', (err) => {
-    if (err) throw err;
+**1. Create – fs.writeFile()** -> Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
 
-    console.log('File created successfully');
+```js
+fs.writeFile("index.txt", "Hello World", (err) => {
+  if (err) throw err;
+
+  console.log("File created successfully");
 });
 ```
 
-**2. Read – fs.readFile()**  ->  Reads the data from an existing file.
-```js
-fs.readFile('index.txt', 'utf8', (err, data) => {
-    if (err) throw err;
+**2. Read – fs.readFile()** -> Reads the data from an existing file.
 
+```js
+fs.readFile("index.txt", "utf8", (err, data) => {
+  if (err) throw err;
+
+  console.log(data);
+});
+```
+
+**3. Update – fs.appendFile()** -> Adds new data to the end of an existing file without removing the old data.
+
+```js
+fs.appendFile("index.txt", " Welcome", (err) => {
+  if (err) throw err;
+
+  console.log("Data added successfully");
+});
+```
+
+**4. Delete – fs.unlink()** -> Deletes an existing file.
+
+```js
+fs.unlink("index.txt", (err) => {
+  if (err) throw err;
+
+  console.log("File deleted successfully");
+});
+```
+
+**5. Rename – fs.rename()** -> Renames an existing file or moves it to another location.
+
+```js
+fs.rename("index.txt", "home.txt", (err) => {
+  if (err) throw err;
+
+  console.log("File renamed successfully");
+});
+```
+
+**6. Create Folder – fs.mkdir()** -> Creates a new directory (folder).
+
+```js
+fs.mkdir("images", (err) => {
+  if (err) throw err;
+
+  console.log("Folder created successfully");
+});
+```
+
+**7. Read Folder – fs.readdir()** -> Reads and returns the names of files and folders inside a directory.
+
+```js
+fs.readdir("images", (err, files) => {
+  if (err) throw err;
+
+  console.log(files);
+});
+```
+
+**8. Delete Empty Folder – fs.rmdir()** -> Removes an empty directory (folder).
+
+```js
+fs.rmdir("images", (err) => {
+  if (err) throw err;
+
+  console.log("Folder deleted successfully");
+});
+```
+
+**9. Delete Folder – fs.rm()** -> Removes a file or directory, including its contents when recursive mode is enabled.
+
+```js
+fs.rm("images", { recursive: true, force: true }, (err) => {
+  if (err) throw err;
+
+  console.log("Folder deleted successfully");
+});
+```
+
+**10. File Information – fs.stat()** -> Returns information about a file or directory.
+
+```js
+fs.stat("index.txt", (err, stats) => {
+  if (err) throw err;
+
+  console.log(stats.size);
+  console.log(stats.isFile());
+  console.log(stats.isDirectory());
+});
+```
+
+---
+
+**Promise-based FS Methods** Now, we will perform the same CRUD operations using Promise methods.
+
+**1. Create – fs.writeFile()**
+
+```js
+// const fs = require('fs');
+const fs = require("fs/promises");
+
+// fs.promises.writeFile('index.txt', 'Hello World')
+fs.writeFile("index.txt", "Hello World")
+  .then(() => {
+    console.log("File created successfully");
+  })
+  .catch((err) => {
+    console.log(err);
+  });
+```
+
+**2. Read – fs.readFile()**
+
+```js
+fs.promises
+  .readFile("index.txt", "utf8")
+  .then((data) => {
     console.log(data);
-});
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 ```
 
-**3. Update – fs.appendFile()**  ->  Adds new data to the end of an existing file without removing the old data.
+**3. Update – fs.appendFile()**
+
 ```js
-fs.appendFile('index.txt', ' Welcome', (err) => {
-    if (err) throw err;
-
-    console.log('Data added successfully');
-});
+fs.appendFile("index.txt", " Welcome")
+  .then(() => {
+    console.log("Data added successfully");
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 ```
 
-**4. Delete – fs.unlink()**  ->  Deletes an existing file.
+**4. Delete – fs.unlink()**
+
 ```js
-fs.unlink('index.txt', (err) => {
-    if (err) throw err;
-
-    console.log('File deleted successfully');
-});
+fs.unlink("index.txt")
+  .then(() => {
+    console.log("File deleted successfully");
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 ```
 
-**5. Rename – fs.rename()**  ->  Renames an existing file or moves it to another location.
+**5. Rename – fs.rename()**
+
 ```js
-fs.rename('index.txt', 'home.txt', (err) => {
-    if (err) throw err;
-
-    console.log('File renamed successfully');
-});
+fs.rename("index.txt", "home.txt")
+  .then(() => {
+    console.log("File renamed successfully");
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 ```
 
-**6. Create Folder – fs.mkdir()**  ->  Creates a new directory (folder).
+**Using Async/Await with FS Promises** We can use Promise methods with async/await as well as .then() and .catch().
+
+**1. Create File – writeFile()**
+
 ```js
-fs.mkdir('images', (err) => {
-    if (err) throw err;
+// const fs = require('fs');
+const fs = require("fs/promises");
 
-    console.log('Folder created successfully');
-});
+async function createFile() {
+  try {
+    await fs.writeFile("index.txt", "Hello World");
+    console.log("File created successfully");
+  } catch (err) {
+    console.log(err);
+  }
+}
+
+createFile();
 ```
 
-**7. Read Folder – fs.readdir()**  ->  Reads and returns the names of files and folders inside a directory.
+**2. Read File – readFile()**
+
 ```js
-fs.readdir('images', (err, files) => {
-    if (err) throw err;
+async function readFile() {
+  try {
+    const data = await fs.readFile("index.txt", "utf8");
+    console.log(data);
+  } catch (err) {
+    console.log(err);
+  }
+}
 
-    console.log(files);
-});
+readFile();
 ```
 
-**8. Delete Empty Folder – fs.rmdir()**  ->  Removes an empty directory (folder).
+**3. Update File – appendFile()**
+
 ```js
-fs.rmdir('images', (err) => {
-    if (err) throw err;
+async function updateFile() {
+  try {
+    await fs.appendFile("index.txt", " Welcome");
+    console.log("Data added successfully");
+  } catch (err) {
+    console.log(err);
+  }
+}
 
-    console.log('Folder deleted successfully');
-});
+updateFile();
 ```
 
-**9. Delete Folder – fs.rm()**  ->  Removes a file or directory, including its contents when recursive mode is enabled.
+**4. Delete File – unlink()**
+
 ```js
-fs.rm('images', { recursive: true, force: true }, (err) => {
-    if (err) throw err;
+async function deleteFile() {
+  try {
+    await fs.unlink("index.txt");
+    console.log("File deleted successfully");
+  } catch (err) {
+    console.log(err);
+  }
+}
 
-    console.log('Folder deleted successfully');
-});
+deleteFile();
 ```
 
-**10. File Information – fs.stat()**  ->  Returns information about a file or directory.
+**5. Rename File – rename()**
+
 ```js
-fs.stat('index.txt', (err, stats) => {
-    if (err) throw err;
+async function renameFile() {
+  try {
+    await fs.rename("index.txt", "home.txt");
+    console.log("File renamed successfully");
+  } catch (err) {
+    console.log(err);
+  }
+}
 
-    console.log(stats.size);
-    console.log(stats.isFile());
-    console.log(stats.isDirectory());
-});
+renameFile();
 ```
 
+**Node.js FS Module – Complete Methods Comparison**
 
- 
+| Operation           | Synchronous     | Asynchronous (Callback) | With Promises | With Async/Await  |
+| ------------------- | --------------- | ----------------------- | ------------- | ----------------- |
+| Create / Write File | writeFileSync() | writeFile()             | writeFile()   | await writeFile() |
+
+|Read File | readFileSync() readFile() readFile() await readFile()
+|Update / Append File | appendFileSync() | appendFile() | appendFile() | await appendFile()
+|Delete File | unlinkSync() | unlink() | unlink() | await unlink() |
+|Rename File | renameSync() | rename() | rename() | await rename() |
+|Create Folder | mkdirSync() | mkdir() | mkdir() | await mkdir() |
+|Read Folder | readdirSync() | readdir() | readdir() | await readdir() |
+|Delete Empty Folder | rmdirSync() | rmdir() | rmdir() | await rmdir() |
+|Remove File/Folder | rmSync() | rm() | rm() | await rm() |
+|Get File Information | statSync() | stat() | stat() | await stat() |
+
+---

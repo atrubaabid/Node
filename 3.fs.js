@@ -69,17 +69,17 @@
 
 // Asynchronous Methods
 
-const path = require('path')
-const fs = require('fs');
-const fileName = 'test.txt';
-const filePath = path.join(__dirname, fileName)
+// const path = require('path')
+// const fs = require('fs');
+// const fileName = 'test.txt';
+// const filePath = path.join(__dirname, fileName)
 
 // 1. Create – fs.writeFile()
-fs.writeFile('index.txt', 'Hello World', (err) => {
-    if (err) throw err;
+// fs.writeFile('index.txt', 'Hello World', (err) => {
+//     if (err) throw err;
 
-    console.log('File created successfully');
-});
+//     console.log('File created successfully');
+// });
 
 // 2. Read – fs.readFile()
 // fs.readFile('index.txt', 'utf-8', (err, data) => {
@@ -154,3 +154,151 @@ fs.writeFile('index.txt', 'Hello World', (err) => {
 // });
 
 
+
+// ========================================================================================================================
+
+
+
+// Promise-based FS Methods
+
+// const fs = require('fs');
+// const fs = require('fs/promises');
+
+
+// 1. Create – fs.writeFile()
+// fs.promises.writeFile('zz.txt', 'Hello World')
+//     .then(() => {
+//         console.log('File created successfully');
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
+
+
+
+
+// 2. Read – fs.readFile()
+// fs.promises.readFile('zz.txt', 'utf8')
+//     .then((data) => {
+//         console.log(data);
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
+
+
+
+
+// 3. Update – fs.appendFile()
+// fs.promises.appendFile('zz.txt', ' Welcome')
+//     .then(() => {
+//         console.log('Data added successfully');
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
+
+
+
+// 4. Delete – fs.unlink()
+// fs.promises.unlink('zz.txt')
+//     .then(() => {
+//         console.log('File deleted successfully');
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
+
+
+
+// 5. Rename – fs.rename()
+// fs.promises.rename('zz.txt', 'home.txt')
+//     .then(() => {
+//         console.log('File renamed successfully');
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
+
+
+
+
+// ========================================================================================================================
+
+// Using Async/Await with FS Promises
+
+const fs = require('fs');
+// const fs = require('fs/promises');
+
+// 1.
+async function createFile() {
+    try {
+        await fs.promises.writeFile('index.txt', 'Hello World');
+        console.log('File created successfully');
+
+    } catch (err) {
+        console.log(err);
+    }
+}
+
+createFile();
+
+// 2.
+// async function readFile() {
+//     try {
+//         let data = await fs.promises.readFile('index.txt', 'utf-8');
+//         console.log(data);
+
+//     } catch (err) {
+//         console.log(err);
+//     }
+// }
+
+// readFile();
+
+
+// 3.
+// async function updateFile() {
+//     try {
+//         await fs.promises.appendFile('index.txt', "Atruba")
+//         console.log('file updated succesfully');
+//     } catch (err) {
+//         console.error(err);
+
+//     }
+
+
+// }
+
+// updateFile()
+
+
+// 4
+// async function deleteFile() {
+//     try {
+//         await fs.promises.unlink('index.txt')
+//         console.log("data");
+
+//     } catch (err) {
+//         console.log(err);
+
+//     }
+// }
+
+
+// deleteFile()
+
+
+// 5
+// async function renameFile() {
+//     try {
+//         await fs.promises.rename('index.txt', 'MY.txt')
+//         console.log('file name changed');
+
+//     } catch (err) {
+//         console.log(err);
+
+//     }
+// }
+
+// renameFile()
