@@ -1,8 +1,8 @@
 //  9.2 fs Module (File System)
-const path = require('path')
-const fs = require('fs');
-const fileName = 'test.txt';
-const filePath = path.join(__dirname , fileName)
+// const path = require('path')
+// const fs = require('fs');
+// const fileName = 'test.txt';
+// const filePath = path.join(__dirname , fileName)
 // console.log(filePath);
 
 // 1. Create – fs.writeFileSync()
@@ -49,8 +49,8 @@ const filePath = path.join(__dirname , fileName)
 // console.log(files);
 
 // 8. Delete Folder – fs.rmdirSync()
-let deleteFolder = fs.rmdirSync('images');
-console.log(deleteFolder);
+// let deleteFolder = fs.rmdirSync('images');
+// console.log(deleteFolder);
 
 // 9. Delete Folder – fs.rmSync()
 // let deleteContentedtFolder = fs.rmSync('images', { recursive: true, force: true });
@@ -65,8 +65,92 @@ console.log(deleteFolder);
 // console.log(stats.isFile());   // true
 // console.log(stats.isDirectory());  // false
 
+// ========================================================================================================================
+
+// Asynchronous Methods
+
+const path = require('path')
+const fs = require('fs');
+const fileName = 'test.txt';
+const filePath = path.join(__dirname, fileName)
+
+// 1. Create – fs.writeFile()
+fs.writeFile('index.txt', 'Hello World', (err) => {
+    if (err) throw err;
+
+    console.log('File created successfully');
+});
+
+// 2. Read – fs.readFile()
+// fs.readFile('index.txt', 'utf-8', (err, data) => {
+//     if (err) console.error(err);
+//     console.log(data);
+// })
+
+// 3. Update – fs.appendFile()
+// fs.appendFile('index.txt', ' Welcome', (err) => {
+//     if (err) throw err;
+
+//     console.log('Data added successfully');
+// });
+
+
+// 4. Delete – fs.unlink()
+// fs.unlink('index.txt' , (err)=>{
+// if(err) throw err;
+// console.log('File deleted successfully');
+
+// })
+
+
+// 5. Rename – fs.rename()
+// fs.rename('index.txt', 'home.txt', (err) => {
+//     if (err) throw err;
+
+//     console.log('File renamed successfully');
+// });
 
 
 
+// 6. Create Folder – fs.mkdir()
+// fs.mkdir('images', (err) => {
+//     if (err) throw err;
+
+//     console.log('Folder created successfully');
+// });
+
+
+// 7. Read Folder – fs.readdir()
+// fs.readdir(__dirname, (err, files) => {
+//     if (err) throw err;
+
+//     console.log(files);
+// });
+
+
+// 8. Delete Empty Folder – fs.rmdir()
+// fs.rmdir('images', (err) => {
+//     if (err) throw err;
+
+//     console.log('Folder deleted successfully');
+// });
+
+// 9. Delete Folder – fs.rm()
+// fs.rm('images', { recursive: true, force: true }, (err) => {
+//     if (err) throw err;
+
+//     console.log('Folder deleted successfully');
+// });
+
+
+// 10. File Information – fs.stat()
+
+// fs.stat('index.txt', (err, stats) => {
+//     if (err) throw err;
+
+//     console.log(stats.size);
+//     console.log(stats.isFile());
+//     console.log(stats.isDirectory());
+// });
 
 

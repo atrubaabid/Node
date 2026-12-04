@@ -578,7 +578,8 @@ console.log("Temporary Directory:", os.tmpdir());
 ## 9.3 fs Module (File System)
 The FS (File System) module in Node.js allows us to create, read, update, delete, and manage files and folders on our computer.
 
-**Synchronous Methods**<br>
+**Synchronous Methods**  ->  Synchronous methods execute one operation at a time and wait for it to finish before moving to the next line of code.
+
 **1. Create – fs.writeFileSync()** ->  Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
 ```js
 const fs = require('fs');
@@ -661,6 +662,103 @@ const stats = fs.statSync('index.js');
 console.log(stats.size);   //  1265
 console.log(stats.isFile());   // true
 console.log(stats.isDirectory());  // false
+```
+
+-----
+
+**Asynchronous Methods**  ->  Asynchronous methods perform file operations without blocking the execution of other code while waiting for the operation to finish.
+- In asynchronous methods, we usually use a Callback Function.
+
+**1. Create – fs.writeFile()**  ->    Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
+```js
+fs.writeFile('index.txt', 'Hello World', (err) => {
+    if (err) throw err;
+
+    console.log('File created successfully');
+});
+```
+
+**2. Read – fs.readFile()**  ->  Reads the data from an existing file.
+```js
+fs.readFile('index.txt', 'utf8', (err, data) => {
+    if (err) throw err;
+
+    console.log(data);
+});
+```
+
+**3. Update – fs.appendFile()**  ->  Adds new data to the end of an existing file without removing the old data.
+```js
+fs.appendFile('index.txt', ' Welcome', (err) => {
+    if (err) throw err;
+
+    console.log('Data added successfully');
+});
+```
+
+**4. Delete – fs.unlink()**  ->  Deletes an existing file.
+```js
+fs.unlink('index.txt', (err) => {
+    if (err) throw err;
+
+    console.log('File deleted successfully');
+});
+```
+
+**5. Rename – fs.rename()**  ->  Renames an existing file or moves it to another location.
+```js
+fs.rename('index.txt', 'home.txt', (err) => {
+    if (err) throw err;
+
+    console.log('File renamed successfully');
+});
+```
+
+**6. Create Folder – fs.mkdir()**  ->  Creates a new directory (folder).
+```js
+fs.mkdir('images', (err) => {
+    if (err) throw err;
+
+    console.log('Folder created successfully');
+});
+```
+
+**7. Read Folder – fs.readdir()**  ->  Reads and returns the names of files and folders inside a directory.
+```js
+fs.readdir('images', (err, files) => {
+    if (err) throw err;
+
+    console.log(files);
+});
+```
+
+**8. Delete Empty Folder – fs.rmdir()**  ->  Removes an empty directory (folder).
+```js
+fs.rmdir('images', (err) => {
+    if (err) throw err;
+
+    console.log('Folder deleted successfully');
+});
+```
+
+**9. Delete Folder – fs.rm()**  ->  Removes a file or directory, including its contents when recursive mode is enabled.
+```js
+fs.rm('images', { recursive: true, force: true }, (err) => {
+    if (err) throw err;
+
+    console.log('Folder deleted successfully');
+});
+```
+
+**10. File Information – fs.stat()**  ->  Returns information about a file or directory.
+```js
+fs.stat('index.txt', (err, stats) => {
+    if (err) throw err;
+
+    console.log(stats.size);
+    console.log(stats.isFile());
+    console.log(stats.isDirectory());
+});
 ```
 
 
