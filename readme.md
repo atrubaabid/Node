@@ -393,13 +393,13 @@ Node.js provides the path module to work with file and folder paths. Whenever we
 
 **Special Node.js Constants**
 
-1. \_\_filename -> its a special variable in Node.js that returns the complete absolute path of the current file, including its file name.
+1. __filename -> its a special variable in Node.js that returns the complete absolute path of the current file, including its file name.
 
 ```js
 console.log(__filename); // D:\2. ATRUBA\Node.js\index.js
 ```
 
-2. \_\_dirname -> is a special variable in Node.js that returns the complete absolute path of the directory (folder) in which the current file is located.
+2. __dirname -> is a special variable in Node.js that returns the complete absolute path of the directory (folder) in which the current file is located.
 
 ```js
 console.log(__dirname); // D:\2. ATRUBA\Node.js
