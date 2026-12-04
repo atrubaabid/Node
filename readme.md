@@ -575,4 +575,93 @@ console.log("Temporary Directory:", os.tmpdir());
 
 ---
 
-## 9.2 fs Module (File System)
+## 9.3 fs Module (File System)
+The FS (File System) module in Node.js allows us to create, read, update, delete, and manage files and folders on our computer.
+
+**Synchronous Methods**<br>
+**1. Create – fs.writeFileSync()** ->  Creates a new file and writes data into it. If the file already exists, it replaces the existing data.
+```js
+const fs = require('fs');
+
+const path = require('path')
+const fileName = 'test.txt';
+const filePath = path.join(__dirname , fileName)
+
+
+let createFile = fs.writeFileSync(filePath, 'Hello World, Now we play with Node 2', 'utf8');
+console.log(createFile);
+```
+
+**2. Read – fs.readFileSync()**  ->  Reads the data from an existing file and returns it.
+```js
+const readFile = fs.readFileSync(filePath , 'utf-8');
+console.log(readFile);
+
+//if you dont want to use utf-8 then use tostring() method.
+// const readFile = fs.readFileSync(filePath);
+// console.log(readFile.toString());
+```
+
+**3. Update – fs.appendFileSync()**  ->  Adds new data to the end of an existing file without removing the old data.
+```js
+let updateFile = fs.appendFileSync(filePath, '\n and its methods');
+console.log(updateFile);
+```
+
+**4. Delete – fs.unlinkSync()**  ->  Deletes an existing file.
+```js
+let deleteFile = fs.unlinkSync(filePath);
+console.log(deleteFile);
+```
+
+**5. Rename – fs.renameSync()**  ->  Renames an existing file or moves it to another location.
+```js
+// you can make path like that OR
+let renamefilePath = path.join(__dirname, 'home2.txt')
+let renameFile = fs.renameSync(filePath, renamefilePath);
+console.log(renameFile);
+
+// can do this also
+// let renameFile = fs.renameSync(filePath, 'updated.txt');
+// console.log(renameFile);
+
+```
+
+**6. Create Folder – fs.mkdirSync()**  ->  Creates a new directory (folder).
+```js
+let folder = path.join(__dirname, 'images')
+let createFolder = fs.mkdirSync(folder);
+console.log(createFolder);
+```
+
+**7. Read Folder – fs.readdirSync()**  ->  Reads and returns the names of files and folders inside a directory.
+```js
+const files = fs.readdirSync(__dirname);
+console.log(files);
+```
+
+**8. Delete Folder – fs.rmdirSync()**   ->  Removes an empty directory (folder).
+```js
+let deleteFolder = fs.rmdirSync('images');
+console.log(deleteFolder);
+```
+
+**9. Delete Folder – fs.rmSync()**  ->  Removes a file or directory, including its contents when recursive mode is enabled.
+```js
+let deleteContentedtFolder = fs.rmSync('images', { recursive: true, force: true });
+console.log(deleteContentedtFolder);
+```
+- **recursive: true** = Deletes all files and subfolders inside a folder as well.
+- **force: true** = Does not throw an error if the file or folder does not exist.
+
+**10. File Information – fs.statSync()**  ->  Returns information about a file or directory.
+```js
+const stats = fs.statSync('index.js');
+
+console.log(stats.size);   //  1265
+console.log(stats.isFile());   // true
+console.log(stats.isDirectory());  // false
+```
+
+
+ 
