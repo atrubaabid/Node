@@ -940,18 +940,17 @@ renameFile();
 
 **Node.js FS Module – Complete Methods Comparison**
 
-| Operation           | Synchronous     | Asynchronous (Callback) | With Promises | With Async/Await  |
-| ------------------- | --------------- | ----------------------- | ------------- | ----------------- |
-| Create / Write File | writeFileSync() | writeFile()             | writeFile()   | await writeFile() |
-
-|Read File | readFileSync() | readFile() |  readFile() | await readFile()|
-|Update / Append File | appendFileSync() | appendFile() | appendFile() | await appendFile()
-|Delete File | unlinkSync() | unlink() | unlink() | await unlink() |
-|Rename File | renameSync() | rename() | rename() | await rename() |
-|Create Folder | mkdirSync() | mkdir() | mkdir() | await mkdir() |
-|Read Folder | readdirSync() | readdir() | readdir() | await readdir() |
-|Delete Empty Folder | rmdirSync() | rmdir() | rmdir() | await rmdir() |
-|Remove File/Folder | rmSync() | rm() | rm() | await rm() |
-|Get File Information | statSync() | stat() | stat() | await stat() |
+| Operation | Synchronous | Asynchronous (Callback) | With Promises | With Async/Await |
+|---|---|---|---|---|
+| Create / Write File | `writeFileSync()` | `writeFile()` | `writeFile()` | `await writeFile()` |
+| Read File | `readFileSync()` | `readFile()` | `readFile()` | `await readFile()` |
+| Update / Append File | `appendFileSync()` | `appendFile()` | `appendFile()` | `await appendFile()` |
+| Delete File | `unlinkSync()` | `unlink()` | `unlink()` | `await unlink()` |
+| Rename File | `renameSync()` | `rename()` | `rename()` | `await rename()` |
+| Create Folder | `mkdirSync()` | `mkdir()` | `mkdir()` | `await mkdir()` |
+| Read Folder | `readdirSync()` | `readdir()` | `readdir()` | `await readdir()` |
+| Delete Empty Folder | `rmdirSync()` | `rmdir()` | `rmdir()` | `await rmdir()` |
+| Remove File/Folder | `rmSync()` | `rm()` | `rm()` | `await rm()` |
+| Get File Information | `statSync()` | `stat()` | `stat()` | `await stat()` |
 
 ---
