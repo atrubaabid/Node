@@ -393,14 +393,109 @@ Node.js provides the path module to work with file and folder paths. Whenever we
 
 **Special Node.js Constants**
 
-1. **__filename** -> its a special variable in Node.js that returns the complete absolute path of the current file, including its file name.
+1. **\_\_filename** -> its a special variable in Node.js that returns the complete absolute path of the current file, including its file name.
 
 ```js
-console.log(__filename); // D:\2. ATRUBA\Node.js\index.js
+console.log(__filename); // D:\2. ATRUBA\Node\index.js
 ```
 
-2. **__dirname** -> is a special variable in Node.js that returns the complete absolute path of the directory (folder) in which the current file is located.
+2. **\_\_dirname** -> is a special variable in Node.js that returns the complete absolute path of the directory (folder) in which the current file is located.
 
 ```js
-console.log(__dirname); // D:\2. ATRUBA\Node.js
+console.log(__dirname); // D:\2. ATRUBA\Node
 ```
+
+
+**Path Module Features**
+
+1. **path.parse()**  ->  It breaks a file path into different parts, such as root, directory, file name, extension, etc.
+```js
+const path = require('path');
+console.log(path.parse('D:/Projects/app.js'));
+
+// example:2
+let currentFilePath = __filename;   //  D:\2. ATRUBA\Node\index.js
+let res = path.parse(currentFilePath);
+console.log(res);
+```
+**output**
+```
+{
+  root: 'D:\\',
+  dir: 'D:\\2. ATRUBA\\Node',
+  base: 'index.js',
+  ext: '.js',
+  name: 'index'
+}
+```
+
+2. **path.join()**  ->  It joins multiple path segments together to create a single path.
+```js
+const path = require('path');
+console.log(path.join('folder', 'files', 'app.js'));
+```
+**output**
+```
+folder/files/app.js
+```
+
+3. **path.resolve()** ->  combines the given path with the current working directory and creates a complete absolute path.
+```js
+const path = require('path');
+console.log(path.resolve('folder','subFolder', 'index.js'));
+```
+**output**
+```
+D:\2. ATRUBA\Node\folder\subFolder\index.js
+```
+
+4. **path.extname()**  ->  returns the extension of a file.
+```js
+console.log(path.extname(currentFilePath));  // .js
+console.log(path.extname('image.png'));  // .png
+console.log(path.extname('style.css'));  // .css
+console.log(path.extname('index.html')); // .html
+```
+**output**
+```
+.js
+.png
+.css
+.html
+```
+
+5. **path.basename()**  ->  It returns the file name from the complete path.
+```js
+console.log(path.basename(currentFilePath));
+console.log(path.basename('D:/projects/index.html'));
+console.log(path.basename('D:/projects/index.css'));
+// If you want to remove the file extension.
+console.log(path.basename('D:/projects/index.css' , '.css'));  // ->  index
+```
+**output**
+```
+index.js
+index.html
+index.css
+```
+
+6. **path.dirname()**  ->  It returns the directory (folder) path from a file path.
+```js
+console.log(path.dirname(currentFilePath));
+console.log(path.dirname('D:/projects/index.js'));
+```
+**output**
+```
+D:\2. ATRUBA\Node
+D:/projects
+```
+
+7. **path.sep**  ->  It returns the path separator according to the operating system.
+```js
+console.log(path.sep);   // ->  \
+```
+
+## 9.2 fs Module (File System)
+   
+
+
