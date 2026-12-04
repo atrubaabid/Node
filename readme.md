@@ -944,7 +944,7 @@ renameFile();
 | ------------------- | --------------- | ----------------------- | ------------- | ----------------- |
 | Create / Write File | writeFileSync() | writeFile()             | writeFile()   | await writeFile() |
 
-|Read File | readFileSync() readFile() readFile() await readFile()
+|Read File | readFileSync() | readFile() |  readFile() | await readFile()|
 |Update / Append File | appendFileSync() | appendFile() | appendFile() | await appendFile()
 |Delete File | unlinkSync() | unlink() | unlink() | await unlink() |
 |Rename File | renameSync() | rename() | rename() | await rename() |
