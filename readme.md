@@ -495,6 +495,26 @@ D:/projects
 console.log(path.sep);   // ->  \
 ```
 
+------------------------------------------------
+
+## 9.2 os Module
+The OS module in Node.js provides information about our computer's operating system, memory, CPU, network, and user details.
+
+| Method	| Easy Definition|
+|---|---|
+|os.platform() | 	Returns the platform of the operating system, such as Windows, Linux, or macOS.|
+|os.arch()|	Returns the CPU architecture, such as x64 or arm64.|
+|os.freemem() |	Returns the amount of free RAM available on the computer in bytes.|
+|os.totalmem() |	Returns the total RAM of the computer in bytes.|
+|os.uptime() |	Returns how many seconds the computer has been running.|
+|os.homedir() |	Returns the path of the current user's home directory.|
+|os.hostname() |	Returns the computer's hostname (computer name).|
+|os.networkInterfaces()	| Returns information about the computer's network connections and IP addresses.|
+|os.cpus() |	Returns information about the computer's CPU processors.|
+|os.tmpdir() |	Returns the path of the computer's temporary files directory.|
+
+
+
 ## 9.2 fs Module (File System)
    
 
