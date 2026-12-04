@@ -405,20 +405,22 @@ console.log(__filename); // D:\2. ATRUBA\Node\index.js
 console.log(__dirname); // D:\2. ATRUBA\Node
 ```
 
-
 **Path Module Features**
 
-1. **path.parse()**  ->  It breaks a file path into different parts, such as root, directory, file name, extension, etc.
+1. **path.parse()** -> It breaks a file path into different parts, such as root, directory, file name, extension, etc.
+
 ```js
-const path = require('path');
-console.log(path.parse('D:/Projects/app.js'));
+const path = require("path");
+console.log(path.parse("D:/Projects/app.js"));
 
 // example:2
-let currentFilePath = __filename;   //  D:\2. ATRUBA\Node\index.js
+let currentFilePath = __filename; //  D:\2. ATRUBA\Node\index.js
 let res = path.parse(currentFilePath);
 console.log(res);
 ```
+
 **output**
+
 ```
 {
   root: 'D:\\',
@@ -429,34 +431,43 @@ console.log(res);
 }
 ```
 
-2. **path.join()**  ->  It joins multiple path segments together to create a single path.
+2. **path.join()** -> It joins multiple path segments together to create a single path.
+
 ```js
-const path = require('path');
-console.log(path.join('folder', 'files', 'app.js'));
+const path = require("path");
+console.log(path.join("folder", "files", "app.js"));
 ```
+
 **output**
+
 ```
 folder/files/app.js
 ```
 
-3. **path.resolve()** ->  combines the given path with the current working directory and creates a complete absolute path.
+3. **path.resolve()** -> combines the given path with the current working directory and creates a complete absolute path.
+
 ```js
-const path = require('path');
-console.log(path.resolve('folder','subFolder', 'index.js'));
+const path = require("path");
+console.log(path.resolve("folder", "subFolder", "index.js"));
 ```
+
 **output**
+
 ```
 D:\2. ATRUBA\Node\folder\subFolder\index.js
 ```
 
-4. **path.extname()**  ->  returns the extension of a file.
+4. **path.extname()** -> returns the extension of a file.
+
 ```js
-console.log(path.extname(currentFilePath));  // .js
-console.log(path.extname('image.png'));  // .png
-console.log(path.extname('style.css'));  // .css
-console.log(path.extname('index.html')); // .html
+console.log(path.extname(currentFilePath)); // .js
+console.log(path.extname("image.png")); // .png
+console.log(path.extname("style.css")); // .css
+console.log(path.extname("index.html")); // .html
 ```
+
 **output**
+
 ```
 .js
 .png
@@ -464,62 +475,68 @@ console.log(path.extname('index.html')); // .html
 .html
 ```
 
-5. **path.basename()**  ->  It returns the file name from the complete path.
+5. **path.basename()** -> It returns the file name from the complete path.
+
 ```js
 console.log(path.basename(currentFilePath));
-console.log(path.basename('D:/projects/index.html'));
-console.log(path.basename('D:/projects/index.css'));
+console.log(path.basename("D:/projects/index.html"));
+console.log(path.basename("D:/projects/index.css"));
 // If you want to remove the file extension.
-console.log(path.basename('D:/projects/index.css' , '.css'));  // ->  index
+console.log(path.basename("D:/projects/index.css", ".css")); // ->  index
 ```
+
 **output**
+
 ```
 index.js
 index.html
 index.css
 ```
 
-6. **path.dirname()**  ->  It returns the directory (folder) path from a file path.
+6. **path.dirname()** -> It returns the directory (folder) path from a file path.
+
 ```js
 console.log(path.dirname(currentFilePath));
-console.log(path.dirname('D:/projects/index.js'));
+console.log(path.dirname("D:/projects/index.js"));
 ```
+
 **output**
+
 ```
 D:\2. ATRUBA\Node
 D:/projects
 ```
 
-7. **path.sep**  ->  It returns the path separator according to the operating system.
+7. **path.sep** -> It returns the path separator according to the operating system.
+
 ```js
-console.log(path.sep);   // ->  \
+console.log(path.sep); // ->  \
 ```
 
-------------------------------------------------
+---
 
 ## 9.2 os Module
+
 The OS module in Node.js provides information about our computer's operating system, memory, CPU, network, and user details.
 
-| Method	| Easy Definition|
-|---|---|
-|os.platform() | 	Returns the platform of the operating system, such as Windows, Linux, or macOS.|
-|os.arch()|	Returns the CPU architecture, such as x64 or arm64.|
-|os.freemem() |	Returns the amount of free RAM available on the computer in bytes.|
-|os.totalmem() |	Returns the total RAM of the computer in bytes.|
-|os.uptime() |	Returns how many seconds the computer has been running.|
-|os.homedir() |	Returns the path of the current user's home directory.|
-|os.hostname() |	Returns the computer's hostname (computer name).|
-|os.networkInterfaces()	| Returns information about the computer's network connections and IP addresses.|
-|os.cpus() |	Returns information about the computer's CPU processors.|
-|os.tmpdir() |	Returns the path of the computer's temporary files directory.|
+| Method                 |  Definition                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| os.platform()          | Returns the platform of the operating system, such as Windows, Linux, or macOS.       |
+| os.arch()              | Returns the CPU architecture, such as x64 or arm64.                                   |
+| os.freemem()           | Returns the amount of free RAM available on the computer in bytes.                    |
+| os.totalmem()          | Returns the total RAM of the computer in bytes.                                       |
+| os.uptime()            | Returns how many seconds the computer has been running since its last boot (startup). |
+| os.homedir()           | Returns the path of the current user's home directory.                                |
+| os.hostname()          | Returns the computer's hostname (computer name).                                      |
+| os.networkInterfaces() | Returns information about the computer's network connections and IP addresses.        |
+| os.cpus()              | Returns information about the computer's CPU processors.                              |
+| os.tmpdir()            | Returns the path of the computer's temporary files directory.                         |
 
 ```js
-
-
-const os = require('os');
+const os = require("os");
 
 // 1. Returns the operating system platform
-console.log("Platform:", os.platform());  
+console.log("Platform:", os.platform());
 //   win32
 
 // 2. Returns the CPU architecture
@@ -527,7 +544,7 @@ console.log("Architecture:", os.arch());
 // x64
 
 // 3. Returns the available free RAM in bytes
-console.log("Free Memory:", os.freemem() , "in bytes");
+console.log("Free Memory:", os.freemem(), "in bytes");
 // 2284130304
 
 // 4. Returns the total RAM in bytes
@@ -554,13 +571,8 @@ console.log("CPUs:", os.cpus());
 
 // 10. Returns the temporary directory path
 console.log("Temporary Directory:", os.tmpdir());
-orary Directory:", os.tmpdir());
-
 ```
 
----------------------------------------
+---
 
 ## 9.2 fs Module (File System)
-   
-
-
