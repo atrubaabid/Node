@@ -1089,16 +1089,12 @@ event.on("greet", (name) => {
 
 event.emit("greet", "Atruba");
 
-
-
 // Pass 2 Argument
 event.on("greet", (name, dprt) => {
   console.log(`Hello ${name} ${dprt}`);
 });
 
 event.emit("greet", "Atruba", "CS");
-
-
 
 // Passing OBJ as an Arguments
 event.on("greet", (user) => {
@@ -1109,9 +1105,275 @@ event.on("greet", (user) => {
 event.emit("greet", { name: "Atruba", dprt: "CS" });
 ```
 
-------
+---
 
 ## 9.5 http Module
 
+HTTP stands for **HyperText Transfer Protocol**. HTTP is a protocol that allows communication between a client and a server.
 
+```js
+// 1. First, we import the HTTP module.
+const http = require("http");
 
+// 2. The createServer() method is used to create an HTTP server in Node.js.
+http.createServer((req, res) => {
+  // Server logic
+});
+
+// `req`  Represents the client's request.
+// `res`  Represents the server's response.
+
+// 3. The listen() method is used to start the HTTP server on a specific port.
+server.listen(port, callback);
+```
+
+**EXAMPLE**
+
+```JS
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.end('Hello World');
+});
+
+server.listen(3000, () => {
+    console.log('Server is running');
+});
+```
+
+- Imported the HTTP module using **require('http'**).
+- Created a server using **createServer()**.
+- Received the **req** and **res** parameters.
+- Sent a response to the client using **res.end()**.
+- Started the server on port 3000 using **listen(3000)**.
+
+**1. req.url** -> The req.url property returns the URL path requested by the client.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  console.log(req.url);
+
+  res.end("Request received");
+});
+
+server.listen(3000);
+```
+
+**Open these URLs in your browser:**
+
+```
+http://localhost:3000/home
+http://localhost:3000/about
+http://localhost:3000/contact
+```
+
+**OUTPUT**
+
+```
+/home
+/about
+/contact
+```
+
+**2. req.method** -> The req.method property returns the HTTP method used by the client to send a request.
+| Method | Purpose |
+|---|---|
+| `GET` | Receives data. |
+| `POST` | Sends new data. |
+| `PUT` | Updates existing data. |
+| `PATCH` | Updates a specific part of existing data. |
+| `DELETE` | Deletes data. |
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  console.log(req.method);
+
+  res.end("Request received");
+});
+
+server.listen(3000);
+```
+
+**3. res.write()** -> The res.write() method is used to send data from the server to the client.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.write("Hello");
+  res.write(" Atruba");
+
+  res.end();
+});
+
+server.listen(3000);
+```
+
+**4. res.end()** -> The res.end() method is used to finish the server response.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.end("Welcome to Node.js");
+});
+
+server.listen(3000);
+```
+
+**5. res.statusCode** -> The res.statusCode property is used to set the HTTP response status code.
+**Common status codes:**
+| Status Code | Meaning |
+|---|---|
+| `200` | OK (Success) |
+| `201` | Created |
+| `400` | Bad Request |
+| `401` | Unauthorized |
+| `403` | Forbidden |
+| `404` | Not Found |
+| `500` | Internal Server Error |
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 500;
+
+  res.end("Success");
+});
+
+server.listen(3000);
+```
+
+- Press F12 on your keyboard for **browser**.
+- Open the **Network** tab.
+- Refresh the page **(Ctrl + R)**.
+- Click on the **localhost** request.
+- Open the **Headers** section.
+- In the General section, you will see **Status Code: 200 OK**.
+
+**6. res.setHeader()** -> The res.setHeader() method is used to set HTTP response headers.
+`Content-Type: text/plain` tells the browser that the response is in plain text format
+| Content-Type | Purpose |
+|---|---|
+| `text/plain` | Plain text |
+| `text/html` | HTML content |
+| `application/json` | JSON data |
+| `text/css` | CSS content |
+| `application/javascript` | JavaScript content |
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.setHeader("Content-Type", "text/html");
+
+  res.end("<h1>Hello World</h1>");
+});
+
+server.listen(3000);
+```
+
+- Content-Type tells the browser what type of data the server is sending, so the browser can handle and display that data correctly.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.setHeader("Content-Type", "text/plain");
+  res.end("<h1>Hello World</h1>"); //  <h1>Hello World</h1>
+
+  res.setHeader("Content-Type", "text/html");
+  res.end("<h1>Hello World</h1>"); // Hello World
+});
+
+server.listen(3000);
+```
+
+**7. res.writeHead()** -> The res.writeHead() method is used to send the response status code and headers together.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "text/plain",
+  });
+
+  res.end("Hello World");
+});
+
+server.listen(3000);
+```
+
+**Easy way to remember**
+
+- **res.statusCode = 200** → Sets only the status code.
+- **res.setHeader()** → Sets the response headers.
+- **res.writeHead()** → Sets the status code and headers together.
+
+**8. Creating Routes Using HTTP Module** -> Routes mean sending different responses according to different URLs.
+**For example:**
+
+- **/home** → Displays the Home Page.
+- **/about** → Displays the About Page.
+- **/contact** → Displays the Contact Page.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  if (req.url === "/home") {
+    res.end("Welcome to Home Page");
+  } else if (req.url === "/about") {
+    res.end("Welcome to About Page");
+  } else if (req.url === "/contact") {
+    res.end("Welcome to Contact Page");
+  } else {
+    res.statusCode = 404;
+    res.end("Page Not Found");
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Server is running on port 3000");
+});
+```
+
+**9. Sending JSON Data Using HTTP Module**
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  const user = {
+    name: "Atruba",
+    age: 22,
+    course: "MERN Stack",
+  };
+
+  res.setHeader("Content-Type", "application/json");
+
+  res.end(JSON.stringify(user));
+});
+
+server.listen(3000);
+```
+
+**10. Complete HTTP Module Methods Table**
+| Method / Property | Purpose |
+|---|---|
+| `require('http')` | Imports the HTTP module. |
+| `createServer()` | Creates an HTTP server. |
+| `listen()` | Starts the server. |
+| `req.url` | Returns the requested URL path. |
+| `req.method` | Returns the HTTP request method. |
+| `res.write()` | Sends response data to Browser. |
+| `res.end()` | Completes the response. |
+| `res.statusCode` | Sets the response status code. |
+| `res.setHeader()` | Sets the response header. |
+| `res.writeHead()` | Sets the status code and headers. |
