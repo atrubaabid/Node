@@ -940,17 +940,106 @@ renameFile();
 
 **Node.js FS Module – Complete Methods Comparison**
 
-| Operation | Synchronous | Asynchronous (Callback) | With Promises | With Async/Await |
-|---|---|---|---|---|
-| Create / Write File | `writeFileSync()` | `writeFile()` | `writeFile()` | `await writeFile()` |
-| Read File | `readFileSync()` | `readFile()` | `readFile()` | `await readFile()` |
-| Update / Append File | `appendFileSync()` | `appendFile()` | `appendFile()` | `await appendFile()` |
-| Delete File | `unlinkSync()` | `unlink()` | `unlink()` | `await unlink()` |
-| Rename File | `renameSync()` | `rename()` | `rename()` | `await rename()` |
-| Create Folder | `mkdirSync()` | `mkdir()` | `mkdir()` | `await mkdir()` |
-| Read Folder | `readdirSync()` | `readdir()` | `readdir()` | `await readdir()` |
-| Delete Empty Folder | `rmdirSync()` | `rmdir()` | `rmdir()` | `await rmdir()` |
-| Remove File/Folder | `rmSync()` | `rm()` | `rm()` | `await rm()` |
-| Get File Information | `statSync()` | `stat()` | `stat()` | `await stat()` |
+| Operation            | Synchronous        | Asynchronous (Callback) | With Promises  | With Async/Await     |
+| -------------------- | ------------------ | ----------------------- | -------------- | -------------------- |
+| Create / Write File  | `writeFileSync()`  | `writeFile()`           | `writeFile()`  | `await writeFile()`  |
+| Read File            | `readFileSync()`   | `readFile()`            | `readFile()`   | `await readFile()`   |
+| Update / Append File | `appendFileSync()` | `appendFile()`          | `appendFile()` | `await appendFile()` |
+| Delete File          | `unlinkSync()`     | `unlink()`              | `unlink()`     | `await unlink()`     |
+| Rename File          | `renameSync()`     | `rename()`              | `rename()`     | `await rename()`     |
+| Create Folder        | `mkdirSync()`      | `mkdir()`               | `mkdir()`      | `await mkdir()`      |
+| Read Folder          | `readdirSync()`    | `readdir()`             | `readdir()`    | `await readdir()`    |
+| Delete Empty Folder  | `rmdirSync()`      | `rmdir()`               | `rmdir()`      | `await rmdir()`      |
+| Remove File/Folder   | `rmSync()`         | `rm()`                  | `rm()`         | `await rm()`         |
+| Get File Information | `statSync()`       | `stat()`                | `stat()`       | `await stat()`       |
 
 ---
+
+## 9.4 Event Module
+
+The Event module in Node.js allows us to create, handle and manage custom events in our applications.An Event is an action or activity that happens in a program.
+
+- **require('events')** = Node.js built-in Event module.
+- **new EventEmitter()** = A variable that stores the EventEmitter class. Creates a new object of the EventEmitter class.
+- **event** = We use this object to manage events.
+
+**Important EventEmitter Methods**
+| Method | Purpose |
+|---|---|
+| `on()` | Listens for an event. |
+| `emit()` | Triggers an event. |
+| `once()` | Listens for an event only once. |
+| `removeListener()` | Removes a specific event listener. |
+| `removeAllListeners()` | Removes all listeners from an event. |
+| `listenerCount()` | Returns the number of listeners for an event. |
+| `listeners()` | Returns the registered listeners for an event. |
+
+**1. on() Method** -> The on() method is used to register a listener for a specific event.<br>
+**Listeners -> functions**
+
+```js
+// Node.js built-in Event module.
+const EventEmitter = require("events");
+
+const event = new EventEmitter();
+
+event.on("greet", () => {
+  console.log("Hello! Welcome to Node.js");
+});
+```
+
+**2. emit() Method** -> The emit() method is used to trigger or fire an event.
+
+```js
+event.emit("greet");
+```
+
+**3. once() Method** -> The once() method executes the event listener only one time.
+
+```js
+event.once("welcome", () => {
+  console.log("Welcome to Node.js");
+});
+
+event.emit("welcome");
+event.emit("welcome");
+event.emit("welcome");
+```
+
+**4. removeListener() Method** -> The removeListener() method is used to remove a specific event listener.
+
+- **Important Point:** For **removeListener()**, we must provide the same function reference that we registered using event.on().
+
+```js
+// Listener / callback functon
+const greet = () => {
+  console.log("Hello!");
+};
+
+// Register Event
+event.on("greet", greet);
+
+// Remove Event Listener
+event.removeListener("greet", greet);
+
+// Trigger Event
+event.emit("greet");
+```
+
+**5. removeAllListeners() Method** -> The removeAllListeners() method removes all listeners registered for a specific event.
+
+```js
+event.on("greet", () => {
+  console.log("Hello!");
+});
+
+event.on("greet", () => {
+  console.log("Welcome!");
+});
+
+// Remove all listeners
+event.removeAllListeners("greet");
+
+// Trigger Event
+event.emit("greet");
+```
