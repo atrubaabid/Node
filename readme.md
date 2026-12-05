@@ -1043,3 +1043,75 @@ event.removeAllListeners("greet");
 // Trigger Event
 event.emit("greet");
 ```
+
+- removeListener(): When we want to remove a specific listener from an event, we pass its function reference as an argument.
+
+- removeAllListeners(): When we want to remove all listeners registered under the same event name, we only pass the event name.
+
+**6. listenerCount() Method** -> The listenerCount() method returns the number of listeners registered for a specific event.
+
+```js
+event.on("greet", () => {
+  console.log("Hello!");
+});
+
+event.on("greet", () => {
+  console.log("Welcome!");
+});
+
+console.log(event.listenerCount("greet")); //2
+```
+
+**7. listeners() Method** -> The listeners() method returns an array containing all registered listener functions for a specific event.
+
+```js
+const greet = () => {
+  console.log("Hello!");
+};
+
+const welcome = () => {
+  console.log("Welcome!");
+};
+
+event.on("message", greet);
+event.on("message", welcome);
+
+console.log(event.listeners("message"));
+```
+
+**8. Passing Arguments with emit()** -> We can also pass arguments to the callback function when triggering an event.
+
+```js
+// Pass Argument
+event.on("greet", (name) => {
+  console.log(`Hello ${name}`);
+});
+
+event.emit("greet", "Atruba");
+
+
+
+// Pass 2 Argument
+event.on("greet", (name, dprt) => {
+  console.log(`Hello ${name} ${dprt}`);
+});
+
+event.emit("greet", "Atruba", "CS");
+
+
+
+// Passing OBJ as an Arguments
+event.on("greet", (user) => {
+  console.log(`Hello ${user.name} ${user.dprt}`);
+});
+
+// Pass Argument
+event.emit("greet", { name: "Atruba", dprt: "CS" });
+```
+
+------
+
+## 9.5 http Module
+
+
+

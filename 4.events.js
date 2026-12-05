@@ -99,18 +99,18 @@ const event = new EventEmitter();
 
 // listeners() returns an array containing all the listener functions registered under the same event name that we pass as an argument.
 
-// const greet = () => {
-//     console.log('Hello!');
-// };
+const greet = () => {
+    console.log('Hello!');
+};
 
-// const welcome = () => {
-//     console.log('Welcome!');
-// };
+const welcome = () => {
+    console.log('Welcome!');
+};
 
-// event.on('message', greet);
-// event.on('message', welcome);
+event.on('message', greet);
+event.on('message', welcome);
 
-// console.log(event.listeners('message'));
+console.log(event.listeners('message'));
 
 // -------------------------------------------------------------------------
 
@@ -146,12 +146,12 @@ const event = new EventEmitter();
 // Passing OBJ as an Arguments with emit()
 
 
-// event.on('greet', (user) => {
-//     console.log(`Hello ${user.name} ${user.dprt}`);
-// });
+event.on('greet', (user) => {
+    console.log(`Hello ${user.name} ${user.dprt}`);
+});
 
-// // Pass Argument
-// event.emit('greet', { name: 'Atruba', dprt: 'CS' });
+// Pass Argument
+event.emit('greet', { name: 'Atruba', dprt: 'CS' });
 
 
 
