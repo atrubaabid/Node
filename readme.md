@@ -1377,3 +1377,117 @@ server.listen(3000);
 | `res.statusCode` | Sets the response status code. |
 | `res.setHeader()` | Sets the response header. |
 | `res.writeHead()` | Sets the status code and headers. |
+
+---
+
+# 10. File System: read, write, append, delete and rename files
+
+```js
+const fs = require("fs");
+
+// 1. Write File
+fs.writeFile("student.txt", "Hello Node.js!", (err) => {
+  if (err) throw err;
+  console.log("File created successfully!");
+
+  // 2. Read File
+  fs.readFile("student.txt", "utf8", (err, data) => {
+    if (err) throw err;
+    console.log("File Data:", data);
+
+    // 3. Append File
+    fs.appendFile("student.txt", "\nLearning File System.", (err) => {
+      if (err) throw err;
+      console.log("Data appended successfully!");
+
+      // 4. Rename File
+      fs.rename("student.txt", "newStudent.txt", (err) => {
+        if (err) throw err;
+        console.log("File renamed successfully!");
+
+        // 5. Delete File
+        fs.unlink("newStudent.txt", (err) => {
+          if (err) throw err;
+          console.log("File deleted successfully!");
+        });
+      });
+    });
+  });
+});
+```
+
+
+
+# 11. Create and read directories
+```js
+
+const fs = require('fs');
+
+// 1. Create Main Directory
+fs.mkdir('students', (err) => {
+
+    if (err) {
+        console.log(err);
+    } else {
+        console.log('Main directory created successfully!');
+
+        // 2. Create Nested Directories
+        fs.mkdir('students/records/2026', { recursive: true }, (err) => {
+
+            if (err) {
+                console.log(err);
+            } else {
+                console.log('Nested directories created successfully!');
+
+                // 3. Read Directory
+                fs.readdir('students', (err, files) => {
+
+                    if (err) {
+                        console.log(err);
+                    } else {
+                        console.log('Directory Contents:', files);
+
+                        // 4. Read Directory with File Types
+                        fs.readdir('students', { withFileTypes: true }, (err, files) => {
+
+                            if (err) {
+                                console.log(err);
+                            } else {
+
+                                files.forEach((file) => {
+
+                                    if (file.isDirectory()) {
+                                        console.log('Folder:', file.name);
+                                    } else if (file.isFile()) {
+                                        console.log('File:', file.name);
+                                    }
+
+                                });
+
+                            }
+
+                        });
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    }
+
+});
+
+```
+- `recursive: true`  Creates nested directories.
+- `withFileTypes: true` | Identifies the types of files and folders. 
+
+# 12. Callbacks and Callback Hell
+# 13. Promises, Promise Chaining, .then(), .catch() and .finally()
+# 14. Async/Await and Try/Catch
+
+
+
+
