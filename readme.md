@@ -1416,78 +1416,283 @@ fs.writeFile("student.txt", "Hello Node.js!", (err) => {
 });
 ```
 
-
-
 # 11. Create and read directories
-```js
 
-const fs = require('fs');
+```js
+const fs = require("fs");
 
 // 1. Create Main Directory
-fs.mkdir('students', (err) => {
+fs.mkdir("students", (err) => {
+  if (err) {
+    console.log(err);
+  } else {
+    console.log("Main directory created successfully!");
 
-    if (err) {
+    // 2. Create Nested Directories
+    fs.mkdir("students/records/2026", { recursive: true }, (err) => {
+      if (err) {
         console.log(err);
-    } else {
-        console.log('Main directory created successfully!');
+      } else {
+        console.log("Nested directories created successfully!");
 
-        // 2. Create Nested Directories
-        fs.mkdir('students/records/2026', { recursive: true }, (err) => {
+        // 3. Read Directory
+        fs.readdir("students", (err, files) => {
+          if (err) {
+            console.log(err);
+          } else {
+            console.log("Directory Contents:", files);
 
-            if (err) {
+            // 4. Read Directory with File Types
+            fs.readdir("students", { withFileTypes: true }, (err, files) => {
+              if (err) {
                 console.log(err);
-            } else {
-                console.log('Nested directories created successfully!');
-
-                // 3. Read Directory
-                fs.readdir('students', (err, files) => {
-
-                    if (err) {
-                        console.log(err);
-                    } else {
-                        console.log('Directory Contents:', files);
-
-                        // 4. Read Directory with File Types
-                        fs.readdir('students', { withFileTypes: true }, (err, files) => {
-
-                            if (err) {
-                                console.log(err);
-                            } else {
-
-                                files.forEach((file) => {
-
-                                    if (file.isDirectory()) {
-                                        console.log('Folder:', file.name);
-                                    } else if (file.isFile()) {
-                                        console.log('File:', file.name);
-                                    }
-
-                                });
-
-                            }
-
-                        });
-
-                    }
-
+              } else {
+                files.forEach((file) => {
+                  if (file.isDirectory()) {
+                    console.log("Folder:", file.name);
+                  } else if (file.isFile()) {
+                    console.log("File:", file.name);
+                  }
                 });
-
-            }
-
+              }
+            });
+          }
         });
-
-    }
-
+      }
+    });
+  }
 });
-
 ```
-- `recursive: true`  Creates nested directories.
-- `withFileTypes: true` | Identifies the types of files and folders. 
+
+- `recursive: true` Creates nested directories.
+- `withFileTypes: true` | Identifies the types of files and folders.
 
 # 12. Callbacks and Callback Hell
+
+**Callbacks** -> A callback is a function that is passed as an argument to another function and executed later.
+
+```js
+function greet(name, callback) {
+  console.log("Hello " + name);
+  callback();
+}
+
+function sayBye() {
+  console.log("Good Bye!");
+}
+
+greet("Atruba", sayBye);
+```
+
+**Callback Hell**-> When multiple callback functions are nested inside each other, making the code difficult to read and manage, it is called Callback Hell.
+
+```js
+function first(callback) {
+  console.log("First Task Completed");
+  callback();
+}
+
+function second(callback) {
+  console.log("Second Task Completed");
+  callback();
+}
+
+function third(callback) {
+  console.log("Third Task Completed");
+  callback();
+}
+
+function fourth() {
+  console.log("Fourth Task Completed");
+}
+
+// Nested Callbacks
+first(() => {
+  second(() => {
+    third(() => {
+      fourth();
+    });
+  });
+});
+```
+
 # 13. Promises, Promise Chaining, .then(), .catch() and .finally()
+
+**Promises** -> A Promise is an object that represents the eventual completion or failure of an asynchronous operation.
+
+```js
+const myPromise = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) {
+    resolve("Task completed successfully!");
+  } else {
+    reject("Task failed!");
+  }
+});
+
+console.log(myPromise);
+```
+
+**.then(), .catch() and .finally()**
+
+- `.then()` is used to handle the successful result of a Promise.
+- `.catch()` is used to handle errors or rejected Promises.
+- `.finally()` is executed when a Promise settles, whether it is fulfilled or rejected.
+
+```js
+const myPromise = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) {
+    resolve("Task completed successfully!");
+  } else {
+    reject("Task failed!");
+  }
+});
+
+myPromise
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((err) => {
+    console.log(err);
+  })
+  .finally(() => {
+    console.log("Process finished!");
+  });
+```
+
+**Promise Chaining** -> Promise Chaining means connecting multiple .then() methods together to perform asynchronous tasks one after another.
+
+```js
+const myPromise = new Promise((resolve, reject) => {
+  resolve(10);
+});
+
+myPromise
+  .then((result) => {
+    console.log("First:", result);
+    return result + 5;
+  })
+  .then((result) => {
+    console.log("Second:", result);
+    return result * 2;
+  })
+  .then((result) => {
+    console.log("Third:", result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+```
+
 # 14. Async/Await and Try/Catch
 
+**async** -> async is a keyword used before a function to make it return a Promise.
 
+- When we add async at the beginning of a function, that function automatically returns a Promise.
 
+```js
+async function greet() {
+  return "Hello Atruba!";
+}
 
+console.log(greet()); //  Promise { 'Hello Atruba!' }
+```
+
+**await** -> await is used to wait for a Promise to settle and return its result.
+
+```js
+function getData() {
+  return new Promise((resolve) => {
+    resolve("Data received successfully!");
+  });
+}
+
+async function showData() {
+  let result = await getData();
+
+  console.log(result);
+}
+
+showData(); // Data received successfully!
+```
+
+**try/catch** -> try/catch is used to handle errors in JavaScript without stopping the entire program unexpectedly.
+
+```JS
+try {
+
+    console.log("Program Started");
+
+    throw new Error("Something went wrong!");
+
+} catch (error) {
+
+    console.log("Error:", error.message);
+
+}
+```
+
+**Async/Await with Try/Catch**<br>
+Now, let's combine these two concepts.
+
+```js
+function getData() {
+  return new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+      resolve("Data received successfully!");
+    } else {
+      reject(new Error("Failed to receive data!"));
+    }
+  });
+}
+
+async function showData() {
+  try {
+    let result = await getData();
+
+    console.log(result);
+  } catch (error) {
+    console.log("Error:", error.message);
+  }
+}
+
+showData();
+```
+
+**Async/Await vs Promise Chaining**<br>
+Promise Chaining
+
+```js
+function getData() {
+  return Promise.resolve("Data received!");
+}
+
+getData()
+  .then((result) => {
+    console.log(result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+```
+
+Async/Await
+
+```js
+async function showData() {
+  try {
+    let result = await getData();
+
+    console.log(result);
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+showData();
+```
