@@ -1823,3 +1823,10 @@ Task 2
 **Non-blocking operations** -> A non-blocking operation allows other code to run while the current task is being completed in the background.
 
 - **Asynchronous** operations are generally **non-blocking**.
+
+
+# 17. Asynchronous Architecture.
+
+1. **Event Loop**
+Event Loop is a mechanism in JavaScript that checks whether the Call Stack is empty and moves ready callbacks from queues to the Call Stack for execution.
+
