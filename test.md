@@ -1,9 +1,8 @@
 # Node.js Complete Notes
 
-## Table of Contents
-
+## Table of Content
 - [Node.js Complete Notes](#nodejs-complete-notes)
-  - [Table of Contents](#table-of-contents)
+  - [Table of Content](#table-of-content)
 - [1. Node.js Introduction](#1-nodejs-introduction)
   - [1.1 What is Node.js?](#11-what-is-nodejs)
   - [1.2 Why do we use Node.js?](#12-why-do-we-use-nodejs)

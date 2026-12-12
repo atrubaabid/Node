@@ -1,6 +1,6 @@
-# Node.js Complete Notes
 
-## Table of Contents
+
+
 
 1. [Node.js Introduction](#1-nodejs-introduction)
 2. [Node.js Installation](#2-nodejs-installation)
@@ -11,6 +11,21 @@
 7. [require(), module.exports, exports, import and export](#7-require-moduleexports-exports-import-and-export)
 8. [Named Exports and Default Exports](#8-named-exports-and-default-exports)
 9. [Important Node.js Built-in Modules](#9-important-nodejs-built-in-modules)
+  - [9.1 Path Module](#91-path-module)
+  - [9.2 os Module](#92-os-module)
+  - [9.3 fs Module (File System)](#93-fs-module-file-system)
+  - [9.4 Event Module](#94-event-module)
+  - [9.5 http Module](#95-http-module)
+ [10. File System: read, write, append, delete and rename files](#10-file-system-read-write-append-delete-and-rename-files)
+- [11. Create and read directories](#11-create-and-read-directories)
+- [12. Callbacks and Callback Hell](#12-callbacks-and-callback-hell)
+- [13. Promises, Promise Chaining, .then(), .catch() and .finally()](#13-promises-promise-chaining-then-catch-and-finally)
+- [14. Async/Await and Try/Catch](#14-asyncawait-and-trycatch)
+- [15. Synchronous vs Asynchronous programming](#15-synchronous-vs-asynchronous-programming)
+- [16. Blocking vs Non-blocking operations](#16-blocking-vs-non-blocking-operations)
+- [17. Asynchronous Architecture.](#17-asynchronous-architecture)
+- [18. Request and Response objects](#18-request-and-response-objects)
+- [19. HTTP status codes in Node.js](#19-http-status-codes-in-nodejs)
 
 ---
 
