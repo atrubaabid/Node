@@ -290,14 +290,6 @@ When we install a third-party package, npm creates a `node_modules` folder insid
 
 # 6. CommonJS Modules and ES Modules
 
-## Example
-
-Suppose you are creating a project. In that project:
-
-- `app.js` — Main file
-- `math.js` — Mathematical functions
-- `user.js` — User-related functions
-
 ### Importing and Exporting Modules
 
 | Operation       | CommonJS         | ES Modules |
