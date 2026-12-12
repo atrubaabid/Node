@@ -1263,7 +1263,31 @@ const server = http.createServer((req, res) => {
 server.listen(3000);
 ```
 
-**3. res.write()** -> The res.write() method is used to send data from the server to the client.
+**3. req.headers** -> req.headers contains additional information about the request sent by the client to the server.
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  console.log(req.headers);
+});
+
+server.listen(3000);
+```
+
+**Output**
+
+```js
+{
+    host: 'localhost:3000',
+    connection: 'keep-alive',
+    'user-agent': 'Mozilla/5.0',
+    accept: 'text/html',
+    'content-type': 'application/json'
+}
+```
+
+**4. res.write()** -> The res.write() method is used to send data from the server to the client.
 
 ```js
 const http = require("http");
@@ -1278,7 +1302,7 @@ const server = http.createServer((req, res) => {
 server.listen(3000);
 ```
 
-**4. res.end()** -> The res.end() method is used to finish the server response.
+**5. res.end()** -> The res.end() method is used to finish the server response.
 
 ```js
 const http = require("http");
@@ -1290,7 +1314,7 @@ const server = http.createServer((req, res) => {
 server.listen(3000);
 ```
 
-**5. res.statusCode** -> The res.statusCode property is used to set the HTTP response status code.
+**6. res.statusCode** -> The res.statusCode property is used to set the HTTP response status code.
 **Common status codes:**
 | Status Code | Meaning |
 |---|---|
@@ -1321,7 +1345,7 @@ server.listen(3000);
 - Open the **Headers** section.
 - In the General section, you will see **Status Code: 200 OK**.
 
-**6. res.setHeader()** -> The res.setHeader() method is used to set HTTP response headers.
+**7. res.setHeader()** -> The res.setHeader() method is used to set HTTP response headers.
 `Content-Type: text/plain` tells the browser that the response is in plain text format
 | Content-Type | Purpose |
 |---|---|
@@ -1359,7 +1383,7 @@ const server = http.createServer((req, res) => {
 server.listen(3000);
 ```
 
-**7. res.writeHead()** -> The res.writeHead() method is used to send the response status code and headers together.
+**8. res.writeHead()** -> The res.writeHead() method is used to send the response status code and headers together.
 
 ```js
 const http = require("http");
@@ -1381,7 +1405,7 @@ server.listen(3000);
 - **res.setHeader()** → Sets the response headers.
 - **res.writeHead()** → Sets the status code and headers together.
 
-**8. Creating Routes Using HTTP Module** -> Routes mean sending different responses according to different URLs.
+**9. Creating Routes Using HTTP Module** -> Routes mean sending different responses according to different URLs.
 **For example:**
 
 - **/home** → Displays the Home Page.
@@ -1409,7 +1433,7 @@ server.listen(3000, () => {
 });
 ```
 
-**9. Sending JSON Data Using HTTP Module**
+**10. Sending JSON Data Using HTTP Module**
 
 ```js
 const http = require("http");
@@ -1429,7 +1453,7 @@ const server = http.createServer((req, res) => {
 server.listen(3000);
 ```
 
-**10. Complete HTTP Module Methods Table**
+**11. Complete HTTP Module Methods Table**
 | Method / Property | Purpose |
 |---|---|
 | `require('http')` | Imports the HTTP module. |
@@ -1437,6 +1461,7 @@ server.listen(3000);
 | `listen()` | Starts the server. |
 | `req.url` | Returns the requested URL path. |
 | `req.method` | Returns the HTTP request method. |
+| `req.headers` | contains additional information about the request sent by the client to the server.|
 | `res.write()` | Sends response data to Browser. |
 | `res.end()` | Completes the response. |
 | `res.statusCode` | Sets the response status code. |
@@ -1824,9 +1849,84 @@ Task 2
 
 - **Asynchronous** operations are generally **non-blocking**.
 
-
 # 17. Asynchronous Architecture.
 
-1. **Event Loop**
-Event Loop is a mechanism in JavaScript that checks whether the Call Stack is empty and moves ready callbacks from queues to the Call Stack for execution.
+1. **Event Loop** Event Loop is a mechanism in JavaScript that checks whether the Call Stack is empty and moves ready callbacks from queues to the Call Stack for execution.
+2. **Call Stack** Call Stack is a place where JavaScript keeps track of functions and executes them one by one.
+3. **Callback Queue** Callback Queue is a waiting area where callbacks of asynchronous tasks wait until the Call Stack becomes empty.
+4. **Microtask Queue** Microtask Queue is a waiting area for high-priority asynchronous callbacks, such as Promise callbacks. These are executed before callbacks in the Callback Queue.
+5. **libuv** libuv is a C library used by Node.js to handle asynchronous operations, timers, the Event Loop, and background tasks.
+6. **Timers** Timers are used to execute a function after a specific amount of time or repeatedly after a given time interval.
+7. **Thread Pool** Thread Pool is a group of worker threads provided by libuv that handles certain time-consuming tasks in the background without blocking the main thread.
 
+---
+
+# 18. Request and Response objects
+
+1. **Request Object** Request Object contains the information that the client sends to the server.<br>
+   **For example:**
+
+- Which URL did the user open?
+- Which HTTP method did the user use? (GET, POST)
+- What data did the user send?
+- What information is included in the user's request headers?
+
+2. **Response Object** Response Object is used by the server to send a response back to the client.<br>
+   **For example:**
+
+- Send a message to the user.
+- Send data.
+- Send a status code.
+- Set response headers.
+
+1. req = Information coming from the client.
+2. res = The response sent from the server.
+
+---
+
+# 19. HTTP status codes in Node.js
+
+HTTP Status Codes are three-digit numbers sent by the server to tell the client whether a request was successful, failed, or needs further action.
+
+**HTTP Status Codes ki 5 categories**
+| Category | Meaning |
+|---|---|
+| `1xx` | Informational – The request is being processed. |
+| `2xx` | Success – The request was completed successfully. |
+| `3xx` | Redirection – The client needs to move to another location. |
+| `4xx` | Client Error – There is a problem with the client's request. |
+| `5xx` | Server Error – The server could not handle the request. |
+
+**1xx – Informational**
+| Status Code | Meaning |
+|---|---|
+| `100` | Continue – The client can continue sending the request. |
+
+**2xx – Success**
+| Status Code | Meaning |
+|---|---|
+| `200 OK` | The request was completed successfully. |
+| `201 Created` | A new resource was created successfully. |
+| `204 No Content` | The request was successful, but there is no response body. |
+
+**3xx – Redirection**
+| Status Code | Meaning |
+|---|---|
+| `301 Moved Permanently` | The resource has been permanently moved to another location. |
+| `302 Found` | The resource is temporarily available at another location. |
+
+**4xx – Client Error**
+| Status Code | Meaning |
+|---|---|
+| `400 Bad Request` | The client's request is invalid. |
+| `401 Unauthorized` | Authentication is required, or the credentials are invalid. |
+| `403 Forbidden` | The client does not have permission to access the resource. |
+| `404 Not Found` | The requested resource was not found. |
+
+**5xx – Server Error**
+
+| Status Code                 | Meaning                                                                  |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `500 Internal Server Error` | An unexpected error occurred inside the server.                          |
+| `502 Bad Gateway`           | The gateway/proxy received an invalid response from the upstream server. |
+| `503 Service Unavailable`   | The server is temporarily unable to handle the request.                  |
