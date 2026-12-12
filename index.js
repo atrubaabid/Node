@@ -127,68 +127,91 @@
 
 // Event Challenge ------------------------ VALUE UPDATE
 
-const eventEmitter = require('events');
-const event = new eventEmitter()
-const fs = require('fs')
+// const eventEmitter = require('events');
+// const event = new eventEmitter()
+// const fs = require('fs')
 
-let eventTrigger = {
-    userLogin: 0,
-    userLogOut: 0,
-    userUpdated: 0,
-    userPurchase: 0,
-}
+// let eventTrigger = {
+//     userLogin: 0,
+//     userLogOut: 0,
+//     userUpdated: 0,
+//     userPurchase: 0,
+// }
 
-// Read-File
-if (fs.existsSync('eventData.json')) {
-    eventTrigger = JSON.parse(fs.readFileSync('eventData.json', 'utf-8'))
-}
+// // Read-File
+// if (fs.existsSync('eventData.json')) {
+//     eventTrigger = JSON.parse(fs.readFileSync('eventData.json', 'utf-8'))
+// }
 
-// Write-file function to call on every event
-let saveEventData = () => {
-    fs.writeFileSync('eventData.json', JSON.stringify(eventTrigger, null, 2))
-}
+// // Write-file function to call on every event
+// let saveEventData = () => {
+//     fs.writeFileSync('eventData.json', JSON.stringify(eventTrigger, null, 2))
+// }
 
-// event 1
-event.on("user-login", (name) => {
-    eventTrigger.userLogin++
-    saveEventData()
-    console.log(`${name} log in`);
-})
+// // event 1
+// event.on("user-login", (name) => {
+//     eventTrigger.userLogin++
+//     saveEventData()
+//     console.log(`${name} log in`);
+// })
 
-// event 2
-event.on("user-logout", (name) => {
-    eventTrigger.userLogOut++
-    saveEventData()
-    console.log(`${name} log out`);
-})
+// // event 2
+// event.on("user-logout", (name) => {
+//     eventTrigger.userLogOut++
+//     saveEventData()
+//     console.log(`${name} log out`);
+// })
 
-// event 3
-event.on("user-update", (name, updatedItem) => {
-    eventTrigger.userUpdated++
-    saveEventData()
-    console.log(`${name} updated their ${updatedItem}`);
-})
+// // event 3
+// event.on("user-update", (name, updatedItem) => {
+//     eventTrigger.userUpdated++
+//     saveEventData()
+//     console.log(`${name} updated their ${updatedItem}`);
+// })
 
-// event 4
-event.on("user-purchase", (name, purchasedProd) => {
-    eventTrigger.userPurchase++
-    saveEventData()
-    console.log(`${name} purchased ${purchasedProd}`);
-})
+// // event 4
+// event.on("user-purchase", (name, purchasedProd) => {
+//     eventTrigger.userPurchase++
+//     saveEventData()
+//     console.log(`${name} purchased ${purchasedProd}`);
+// })
 
-//summery
-event.on('summary', () => {
-    console.log(eventTrigger);
+// //summery
+// event.on('summary', () => {
+//     console.log(eventTrigger);
 
-})
+// })
 
 
-event.emit('user-login', 'Atruba')
-event.emit('user-logout', 'Atruba')
-event.emit('user-update', 'Atruba', 'email')
-event.emit('user-purchase', 'Atruba', 'MMP')
-//summery
-event.emit('summary')
+// event.emit('user-login', 'Atruba')
+// event.emit('user-logout', 'Atruba')
+// event.emit('user-update', 'Atruba', 'email')
+// event.emit('user-purchase', 'Atruba', 'MMP')
+// //summery
+// event.emit('summary')
+
+
+
+
+// --------------------------------------------------------------------------------------------------------------------------------
+
+
+
+// console.log("Task 1");
+
+// function secondTask() {
+//     let start = Date.now();
+//     while (Date.now() - start < 3000) {
+//         console.log(Date.now() - start);
+
+//     }
+//     console.log("Task 2");
+// }
+
+// secondTask();
+
+// console.log("Task 3");
+
 
 
 
